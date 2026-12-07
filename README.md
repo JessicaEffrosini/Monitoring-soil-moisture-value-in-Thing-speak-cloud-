@@ -1,6 +1,7 @@
 # Monitoring-soil-moisture-value-in-Thing-speak-cloud
 # Uploading soil moisture sensor data in Thing Speak cloud
-
+# NAME: L Jessica Effrosini
+# REGNO: 212224110026
 # AIM:
 To monitor the soil moisture value in the Thing speak cloud using soil moisture sensor and ESP32 controller.
 # Apparatus required:
@@ -84,8 +85,62 @@ Prototype and build IoT systems without setting up servers or developing web sof
 ![image](https://github.com/user-attachments/assets/5beaf86c-0d5d-4b99-9c22-bb0351f487ab)
 
 # PROGRAM:
+```
+#include "ThingSpeak.h"
+#include <WiFi.h>
+#include "DHT.h"
+
+char ssid[] = "*******"; // Your WiFi SSID
+char pass[] = "******"; // Your WiFi password
+WiFiClient client;
+
+const int out = 2; // Pin for temperature sensor data
+float temperature = 0; // Initialize temperature
+float humidity = 0;
+DHT dht(out, DHT11);
+
+unsigned long myChannelField = 3602149; // Channel ID
+const int TemperatureField = 1;         // Field for temperature data
+const int HumidityField = 2;            // Field for humidity data
+const char* myWriteAPIKey = "TAEA202I1SYQT06R"; // Your write API Key
+void setup(){
+  Serial.begin(115200);
+  ThingSpeak.begin(client);
+  dht.begin();
+  pinMode(out, INPUT);
+}
+void loop(){
+  if (WiFi.status() != WL_CONNECTED)
+  {
+    Serial.print("Attempting to connect to SSID: ");
+    Serial.println(ssid);
+    while (WiFi.status() != WL_CONNECTED)
+    {
+      WiFi.begin(ssid, pass);
+      Serial.print(".");
+      delay(5000);
+    }
+    Serial.println("\nConnected.");
+  }
+  float temperature = dht.readTemperature();
+  float humidity = dht.readHumidity();
+  Serial.print("Temperature: ");
+  Serial.println(temperature);
+  Serial.println(" c");
+  Serial.print("Humidity: ");
+  Serial.println(humidity);
+  Serial.println(" g.m-3");
+  delay(5000);
+
+}
+```
 # CIRCUIT DIAGRAM:
+<img width="576" height="1280" alt="90971b12-2719-41e1-9fd6-73dc8bbad76e" src="https://github.com/user-attachments/assets/8f712ab1-ccde-4fa3-883a-59252fad5f78" />
+
 # OUTPUT:
+<img width="1917" height="1138" alt="Screenshot 2026-11-30 084500" src="https://github.com/user-attachments/assets/371f1632-c882-4239-b185-951c35b8ed77" />
+<img width="1917" height="1085" alt="Screenshot 2026-11-30 084520" src="https://github.com/user-attachments/assets/398fec24-1c65-43a3-b0a1-4bfc7374e354" />
+
 # RESULT:
 Thus the soil moisture values are updated in the Thing speak cloud using ESP32 controller.
 
